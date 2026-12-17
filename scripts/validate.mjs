@@ -3,7 +3,32 @@ import path from 'node:path';
 import { loadRegistry, listFor, readmePath, STATUSES } from './lib/registry.mjs';
 import { loadRules } from './lib/match.mjs';
 import { renderReadme } from './lib/render.mjs';
+import { buildRanking, RANK_RENDER_LIMIT } from './lib/rank.mjs';
 import { parseArgs } from './lib/util.mjs';
+
+// The renderer takes curated data (featured, tags, low-relevance) that validate must feed
+// identically, otherwise "stale" is reported on every run.
+function readJsonSafe(file, fallback) {
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return fallback; }
+}
+
+function renderExtras(root) {
+  return {
+    tagsConfig: readJsonSafe(path.join(root, 'data/tags.json'), { tags: [] }),
+    featuredNames: (readJsonSafe(path.join(root, 'data/curated/featured.json'), { entries: [] }).entries || []).map((e) => e.full_name),
+    lowEntries: readJsonSafe(path.join(root, 'data/entries/low.json'), { entries: [] }).entries || [],
+    excludedCount: 0,
+    isMain: false,
+    subrepos: []
+  };
+}
+
+// excludedCount depends on the registry, so it cannot live in the static extras above.
+function extrasFor(root, registry) {
+  const base = renderExtras(root);
+  base.excludedCount = registry.excluded.entries.length + registry.rejected.entries.length;
+  return base;
+}
 
 function main() {
   const args = parseArgs(process.argv.slice(2));
@@ -93,10 +118,24 @@ function main() {
       errors.push(path.basename(file) + ' missing ENTRIES markers');
       continue;
     }
-    const expected = renderReadme(text, registry, lang);
+    const expected = renderReadme(text, registry, lang, extrasFor(root, registry));
     if (expected !== text) errors.push(path.basename(file) + ' is stale: run node scripts/render-readme.mjs');
-    for (const entry of registry.listed.entries) {
-      if (!text.includes('[' + entry.full_name + ']')) errors.push(path.basename(file) + ' missing entry ' + entry.full_name);
+    // Only the first RANK_RENDER_LIMIT entries appear in the README; the rest are in
+    // docs/RANKING.md by design. Check the visible slice, and confirm the overflow
+    // document exists when there is one.
+    const ranking = buildRanking(registry.listed.entries, extrasFor(root, registry).featuredNames);
+    for (const item of ranking.all.slice(0, RANK_RENDER_LIMIT)) {
+      if (!text.includes('[' + item.entry.full_name + ']')) errors.push(path.basename(file) + ' missing entry ' + item.entry.full_name);
+    }
+    if (ranking.rest.length) {
+      const overflow = path.join(root, 'docs', lang === 'en' ? 'RANKING.en.md' : 'RANKING.md');
+      if (!fs.existsSync(overflow)) errors.push('missing overflow document: ' + path.relative(root, overflow));
+      else {
+        const overflowText = fs.readFileSync(overflow, 'utf8');
+        for (const item of ranking.rest) {
+          if (!overflowText.includes('[' + item.entry.full_name + ']')) errors.push('RANKING missing entry ' + item.entry.full_name);
+        }
+      }
     }
   }
 

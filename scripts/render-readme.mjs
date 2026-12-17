@@ -3,6 +3,7 @@ import path from 'node:path';
 import { parseArgs } from './lib/util.mjs';
 import { loadRegistry, readmePath, saveRegistry } from './lib/registry.mjs';
 import { renderReadme, renderTagDocs, renderRankingDoc, renderExcludedDoc } from './lib/render.mjs';
+import { localizedPath, LANGS } from './lib/i18n.mjs';
 
 function readJson(file, fallback) {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return fallback; }
@@ -43,14 +44,21 @@ function main() {
     results.push({ file: path.basename(file), changed });
   }
 
-  // Tag documents are generated in Chinese only: they are ranking tables, and a second
-  // language would double the file count for no navigational benefit.
+  // Generated documents are emitted in every supported language. The Chinese file keeps its
+  // historical path so inbound links keep resolving; English sits beside it as *.en.md.
   if (!dryRun) {
-    const docs = renderTagDocs(registry.listed.entries, tagsConfig, 'zh');
-    writeIfChanged(path.join(root, 'docs/TAGS.md'), docs.overview);
-    for (const [id, content] of docs.perTag) writeIfChanged(path.join(root, 'docs/tags/' + id + '.md'), content);
-    writeIfChanged(path.join(root, 'docs/RANKING.md'), renderRankingDoc(registry.listed.entries, featuredNames, tagsConfig, 'zh'));
-    writeIfChanged(path.join(root, 'docs/EXCLUDED.md'), renderExcludedDoc(registry.excluded.entries, registry.rejected.entries, 'zh'));
+    const generated = [];
+    for (const lang of LANGS) {
+      const docs = renderTagDocs(registry.listed.entries, tagsConfig, lang);
+      generated.push(['docs/TAGS.md', docs.overview, lang]);
+      for (const [id, content] of docs.perTag) generated.push(['docs/tags/' + id + '.md', content, lang]);
+      generated.push(['docs/RANKING.md', renderRankingDoc(registry.listed.entries, featuredNames, tagsConfig, lang), lang]);
+      generated.push(['docs/EXCLUDED.md', renderExcludedDoc(registry.excluded.entries, registry.rejected.entries, lang), lang]);
+    }
+    for (const [rel, content, lang] of generated) {
+      writeIfChanged(path.join(root, localizedPath(rel, lang)), content);
+    }
+    results.push({ generated_docs: generated.length, languages: LANGS.length });
   }
 
   if (!dryRun) saveRegistry(registry, { dryRun: false });

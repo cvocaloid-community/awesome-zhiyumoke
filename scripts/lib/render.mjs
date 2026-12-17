@@ -1,5 +1,6 @@
 import { MARKERS, replaceBlock } from './util.mjs';
 import { buildRanking, RANK_RENDER_LIMIT, tagCounts, byTag } from './rank.mjs';
+import { localizedPath } from './i18n.mjs';
 
 const BT = String.fromCharCode(96);
 
@@ -38,7 +39,10 @@ export function entryLine(entry, options) {
   if (entry.language) meta.push(entry.language);
   const tags = tagList(entry, tagsConfig, lang);
   if (tags) meta.push((lang === 'en' ? 'tags: ' : '标签: ') + tags);
-  const desc = clean(entry.desc, 150);
+  // desc_en is optional per entry. Falling back to the original text is better than an
+  // empty line: the reader still learns what the project is, just in the other language.
+  const rawDesc = (lang === 'en' && entry.desc_en) ? entry.desc_en : entry.desc;
+  const desc = clean(rawDesc, 150);
   const prefix = opts.rank ? opts.rank + '. ' : '';
   let line = prefix + '[' + name + '](https://github.com/' + name + ')';
   if (meta.length) line += ' ' + BT + meta.join(' · ') + BT;
@@ -95,7 +99,16 @@ export function renderStats(entries, tagsConfig, lang) {
 
 /** The five README sections, in order. Shared by sub-repos and the main repo. */
 export function renderSections(state) {
-  const { entries, featuredNames, tagsConfig, lang, lowEntries, excludedCount, siteUrl, isMain, subrepos } = state;
+  const s = state || {};
+  const entries = s.entries || [];
+  const featuredNames = s.featuredNames || [];
+  const tagsConfig = s.tagsConfig || { tags: [] };
+  const lang = s.lang || 'zh';
+  const lowEntries = s.lowEntries || [];
+  const excludedCount = s.excludedCount || 0;
+  const siteUrl = s.siteUrl || null;
+  const isMain = !!s.isMain;
+  const subrepos = s.subrepos || [];
   const ranking = buildRanking(entries, featuredNames);
   const opts = { lang, tagsConfig };
   const L = [];
@@ -189,11 +202,16 @@ export function renderTagDocs(entries, tagsConfig, lang) {
   const overview = [];
   overview.push('# ' + H('标签索引', 'Tag index'));
   overview.push('');
+  overview.push(lang === 'en' ? '中文 | **English**' : '**中文** | [English](TAGS.en.md)');
+  overview.push('');
   overview.push(H('每个标签的完整排行见对应文档。', 'Each tag has its own ranked document.'));
   overview.push('');
   overview.push('| ' + H('标签', 'Tag') + ' | ' + H('数量', 'Count') + ' |');
   overview.push('| --- | --- |');
-  for (const t of used) overview.push('| [' + tagLabel(tagsConfig, t.id, lang) + '](tags/' + t.id + '.md) | ' + (counts.get(t.id) || 0) + ' |');
+  for (const t of used) {
+    const target = localizedPath('docs/tags/' + t.id + '.md', lang).replace('docs/', '');
+    overview.push('| [' + tagLabel(tagsConfig, t.id, lang) + '](' + target + ') | ' + (counts.get(t.id) || 0) + ' |');
+  }
   overview.push('');
   const perTag = new Map();
   for (const t of used) {
@@ -201,7 +219,7 @@ export function renderTagDocs(entries, tagsConfig, lang) {
     const lines = [];
     lines.push('# ' + tagLabel(tagsConfig, t.id, lang) + ' (' + items.length + ')');
     lines.push('');
-    lines.push('← [' + H('返回标签索引', 'Back to tag index') + '](../TAGS.md)');
+    lines.push('← [' + H('返回标签索引', 'Back to tag index') + '](' + localizedPath('docs/TAGS.md', lang).replace('docs/', '../') + ')');
     lines.push('');
     items.forEach((e, i) => {
       if (i >= RANK_RENDER_LIMIT) return;
@@ -209,7 +227,8 @@ export function renderTagDocs(entries, tagsConfig, lang) {
     });
     if (items.length > RANK_RENDER_LIMIT) {
       lines.push('');
-      lines.push('→ ' + H('第 ' + (RANK_RENDER_LIMIT + 1) + ' 位起见 [RANKING.md](../RANKING.md)', 'From #' + (RANK_RENDER_LIMIT + 1) + ': [RANKING.md](../RANKING.md)'));
+      const rankingLink = localizedPath('docs/RANKING.md', lang).replace('docs/', '../');
+      lines.push('→ ' + H('第 ' + (RANK_RENDER_LIMIT + 1) + ' 位起见 [RANKING.md](' + rankingLink + ')', 'From #' + (RANK_RENDER_LIMIT + 1) + ': [RANKING.md](' + rankingLink + ')'));
     }
     lines.push('');
     perTag.set(t.id, lines.join('\n'));
@@ -224,7 +243,9 @@ export function renderRankingDoc(entries, featuredNames, tagsConfig, lang) {
   const lines = [];
   lines.push('# ' + H('完整排行', 'Full ranking'));
   lines.push('');
-  lines.push('← [' + H('返回索引', 'Back to index') + '](../README.md)');
+  lines.push(lang === 'en' ? '中文 | **English**' : '**中文** | [English](RANKING.en.md)');
+  lines.push('');
+  lines.push('← [' + H('返回索引', 'Back to index') + '](../' + (lang === 'en' ? 'README_EN.md' : 'README.md') + ')');
   lines.push('');
   lines.push(H('共 ' + ranking.all.length + ' 个条目，按 Star 数排列。', ranking.all.length + ' entries, ordered by stars.'));
   lines.push('');
@@ -239,7 +260,9 @@ export function renderExcludedDoc(excluded, rejected, lang) {
   const lines = [];
   lines.push('# ' + H('已排除名单', 'Excluded list'));
   lines.push('');
-  lines.push('← [' + H('返回索引', 'Back to index') + '](../README.md)');
+  lines.push(lang === 'en' ? '中文 | **English**' : '**中文** | [English](EXCLUDED.en.md)');
+  lines.push('');
+  lines.push('← [' + H('返回索引', 'Back to index') + '](../' + (lang === 'en' ? 'README_EN.md' : 'README.md') + ')');
   lines.push('');
   lines.push(H('技术性排除 ' + excluded.length + ' 个，人工否决 ' + rejected.length + ' 个。**一旦落定，自动化不再提出。**', excluded.length + ' technically excluded, ' + rejected.length + ' rejected. Once settled, automation never re-proposes them.'));
   lines.push('');
