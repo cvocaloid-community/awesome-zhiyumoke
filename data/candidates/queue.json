@@ -57,7 +57,11 @@
       ],
       "first_seen": "2026-12-17",
       "last_seen": "2026-12-17",
-      "issue": null
+      "issue": {
+        "number": 2,
+        "url": "https://github.com/cvocaloid-community/awesome-zhiyumoke/issues/2",
+        "created_at": "2026-12-17"
+      }
     },
     {
       "id": 164273080,
@@ -88,7 +92,49 @@
       ],
       "first_seen": "2026-12-17",
       "last_seen": "2026-12-17",
-      "issue": null
+      "issue": {
+        "number": 3,
+        "url": "https://github.com/cvocaloid-community/awesome-zhiyumoke/issues/3",
+        "created_at": "2026-12-17"
+      }
+    },
+    {
+      "id": 1450150436,
+      "full_name": "cvocaloid-community/awesome-luotianyi",
+      "desc": "洛天依开源生态索引 · A curated index of open-source repositories related to Luo Tianyi (洛天依)",
+      "stars": 3,
+      "language": "JavaScript",
+      "pushed_at": "2026-12-17T13:13:20Z",
+      "archived": false,
+      "fork": false,
+      "score": 65,
+      "signals": [
+        "core",
+        "name:strong",
+        "topics:strong",
+        "topics:weak"
+      ],
+      "category_suggestion": "audio-assets",
+      "sources": [
+        "radar"
+      ],
+      "evidence": [
+        "commit:17081c6:feat: multi-repo foundation -- characters, tags, ranking, fi",
+        "commit:46c057a:feat(review): re-review the catalog against the multi-charac",
+        "commit:bae50e4:feat: 中V综合 volume + bilingual README switches",
+        "commit:7adc04a:chore: drop main-repo-only workflows and site from the Luo T",
+        "core",
+        "name:strong",
+        "topics:strong",
+        "topics:weak"
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "issue": {
+        "number": 4,
+        "url": "https://github.com/cvocaloid-community/awesome-zhiyumoke/issues/4",
+        "created_at": "2026-12-17"
+      }
     },
     {
       "id": 425279639,
@@ -117,7 +163,11 @@
       ],
       "first_seen": "2026-12-17",
       "last_seen": "2026-12-17",
-      "issue": null
+      "issue": {
+        "number": 5,
+        "url": "https://github.com/cvocaloid-community/awesome-zhiyumoke/issues/5",
+        "created_at": "2026-12-17"
+      }
     },
     {
       "id": 1236431677,
@@ -146,7 +196,11 @@
       ],
       "first_seen": "2026-12-17",
       "last_seen": "2026-12-17",
-      "issue": null
+      "issue": {
+        "number": 6,
+        "url": "https://github.com/cvocaloid-community/awesome-zhiyumoke/issues/6",
+        "created_at": "2026-12-17"
+      }
     },
     {
       "id": 1500254941,
@@ -175,7 +229,11 @@
       ],
       "first_seen": "2026-12-17",
       "last_seen": "2026-12-17",
-      "issue": null
+      "issue": {
+        "number": 7,
+        "url": "https://github.com/cvocaloid-community/awesome-zhiyumoke/issues/7",
+        "created_at": "2026-12-17"
+      }
     },
     {
       "id": 442627209,
@@ -206,7 +264,11 @@
       ],
       "first_seen": "2026-12-17",
       "last_seen": "2026-12-17",
-      "issue": null
+      "issue": {
+        "number": 8,
+        "url": "https://github.com/cvocaloid-community/awesome-zhiyumoke/issues/8",
+        "created_at": "2026-12-17"
+      }
     },
     {
       "id": 873635685,
