@@ -1,4 +1,35 @@
 {
   "version": 1,
-  "entries": []
+  "entries": [
+    {
+      "id": 1499973160,
+      "full_name": "cvocaloid-community/awesome-cvocaloid",
+      "reason": "aggregator: README indexes many unrelated repositories",
+      "at": "2026-12-17"
+    },
+    {
+      "id": 806551932,
+      "full_name": "hokkien-writing/teochew-homophone-list",
+      "reason": "archived",
+      "at": "2026-12-17"
+    },
+    {
+      "id": 120745848,
+      "full_name": "patarapolw/HanziLevel",
+      "reason": "archived",
+      "at": "2026-12-17"
+    },
+    {
+      "id": 1210415749,
+      "full_name": "ShoheiAsogawa/list",
+      "reason": "aggregator: README indexes many unrelated repositories",
+      "at": "2026-12-17"
+    },
+    {
+      "id": 365981478,
+      "full_name": "toweave/awesome",
+      "reason": "aggregator: README indexes many unrelated repositories",
+      "at": "2026-12-17"
+    }
+  ]
 }

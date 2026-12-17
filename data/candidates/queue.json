@@ -1,4 +1,347 @@
 {
   "version": 1,
-  "entries": []
+  "entries": [
+    {
+      "id": 1446351349,
+      "full_name": "zb23333ww/koishi-plugin-vsinger-gacha",
+      "desc": "基于js的一套VSinger b站收藏集模拟抽卡插件",
+      "stars": 1,
+      "language": "JavaScript",
+      "pushed_at": "2026-12-13T13:58:49Z",
+      "archived": false,
+      "fork": false,
+      "score": 106,
+      "signals": [
+        "description:strong",
+        "name:strong",
+        "readme:strong"
+      ],
+      "category_suggestion": "data-tools",
+      "sources": [
+        "catalog"
+      ],
+      "evidence": [
+        "github-search",
+        "description:strong",
+        "name:strong",
+        "readme:strong"
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "issue": null
+    },
+    {
+      "id": 1484350488,
+      "full_name": "hxj720614-bit/vka-gacha",
+      "desc": "V家传说抽卡，中文和日文 VOCALOID 曲库，每日更新。",
+      "stars": 0,
+      "language": "JavaScript",
+      "pushed_at": "2026-12-17T09:57:11Z",
+      "archived": false,
+      "fork": false,
+      "score": 72,
+      "signals": [
+        "core",
+        "description:weak",
+        "readme:strong"
+      ],
+      "category_suggestion": "data-tools",
+      "sources": [
+        "catalog"
+      ],
+      "evidence": [
+        "github-search",
+        "core",
+        "description:weak",
+        "readme:strong"
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "issue": null
+    },
+    {
+      "id": 164273080,
+      "full_name": "Jobsecond/pigeon-pv-list",
+      "desc": "洛天依、言和《鸽子》PV集合",
+      "stars": 5,
+      "language": null,
+      "pushed_at": "2019-04-20T15:31:24Z",
+      "archived": false,
+      "fork": false,
+      "score": 69,
+      "signals": [
+        "core",
+        "description:strong",
+        "description:weak",
+        "readme:strong"
+      ],
+      "category_suggestion": "data-tools",
+      "sources": [
+        "catalog"
+      ],
+      "evidence": [
+        "github-search",
+        "core",
+        "description:strong",
+        "description:weak",
+        "readme:strong"
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "issue": null
+    },
+    {
+      "id": 425279639,
+      "full_name": "JingyuNankin/StatisticsOfChineseVirtualSingers",
+      "desc": "Statistics of Chinese Virtual Singers，中文虚拟歌手调查。主要用于发布中文虚拟歌手领域有关数据。",
+      "stars": 6,
+      "language": null,
+      "pushed_at": "2022-04-19T12:41:04Z",
+      "archived": false,
+      "fork": false,
+      "score": 64,
+      "signals": [
+        "core",
+        "description:weak",
+        "readme:strong"
+      ],
+      "category_suggestion": "data-tools",
+      "sources": [
+        "catalog"
+      ],
+      "evidence": [
+        "github-search",
+        "core",
+        "description:weak",
+        "readme:strong"
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "issue": null
+    },
+    {
+      "id": 1236431677,
+      "full_name": "sunny-luoyun/bilibili_vc",
+      "desc": "vocaloid 周刊统计",
+      "stars": 0,
+      "language": "Python",
+      "pushed_at": "2026-06-13T01:50:44Z",
+      "archived": false,
+      "fork": false,
+      "score": 64,
+      "signals": [
+        "core",
+        "description:weak",
+        "readme:strong"
+      ],
+      "category_suggestion": "data-tools",
+      "sources": [
+        "catalog"
+      ],
+      "evidence": [
+        "github-search",
+        "core",
+        "description:weak",
+        "readme:strong"
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "issue": null
+    },
+    {
+      "id": 1500254941,
+      "full_name": "cvocaloid-community/awesome-cvocaloid-general",
+      "desc": "中V 综合 · 不针对特定角色の中V相关项目索引（中V社区）",
+      "stars": 0,
+      "language": "JavaScript",
+      "pushed_at": "2026-12-17T10:38:49Z",
+      "archived": false,
+      "fork": false,
+      "score": 61,
+      "signals": [
+        "core",
+        "readme:strong",
+        "topics:weak"
+      ],
+      "category_suggestion": "audio-assets",
+      "sources": [
+        "catalog"
+      ],
+      "evidence": [
+        "github-search",
+        "core",
+        "readme:strong",
+        "topics:weak"
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "issue": null
+    },
+    {
+      "id": 442627209,
+      "full_name": "luotianyi-dev/stickers-bilibili-chinese-vocaloid",
+      "desc": "哔哩哔哩 V 家表情包",
+      "stars": 18,
+      "language": "Python",
+      "pushed_at": "2024-08-17T04:37:36Z",
+      "archived": false,
+      "fork": false,
+      "score": 49,
+      "signals": [
+        "core",
+        "description:weak",
+        "owner:strong",
+        "readme:strong"
+      ],
+      "category_suggestion": "audio-assets",
+      "sources": [
+        "catalog"
+      ],
+      "evidence": [
+        "github-search",
+        "core",
+        "description:weak",
+        "owner:strong",
+        "readme:strong"
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "issue": null
+    },
+    {
+      "id": 873635685,
+      "full_name": "icedata-top/hantang-daily",
+      "desc": "",
+      "stars": 2,
+      "language": "Java",
+      "pushed_at": "2026-06-06T15:54:18Z",
+      "archived": false,
+      "fork": false,
+      "score": 31,
+      "signals": [
+        "core",
+        "readme:strong"
+      ],
+      "category_suggestion": "data-tools",
+      "sources": [
+        "catalog"
+      ],
+      "evidence": [
+        "github-search",
+        "core",
+        "readme:strong"
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "issue": null
+    },
+    {
+      "id": 1319980291,
+      "full_name": "LonakoBc/luo-yi-ba",
+      "desc": "",
+      "stars": 6,
+      "language": "JavaScript",
+      "pushed_at": "2026-10-22T09:32:29Z",
+      "archived": false,
+      "fork": false,
+      "score": 31,
+      "signals": [
+        "core",
+        "readme:strong"
+      ],
+      "category_suggestion": "data-tools",
+      "sources": [
+        "catalog"
+      ],
+      "evidence": [
+        "github-search",
+        "core",
+        "readme:strong"
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "issue": null
+    },
+    {
+      "id": 281150380,
+      "full_name": "MeetWq/vocal-album-list",
+      "desc": "",
+      "stars": 5,
+      "language": null,
+      "pushed_at": "2023-03-07T04:13:28Z",
+      "archived": false,
+      "fork": false,
+      "score": 31,
+      "signals": [
+        "core",
+        "readme:strong"
+      ],
+      "category_suggestion": "data-tools",
+      "sources": [
+        "catalog"
+      ],
+      "evidence": [
+        "github-search",
+        "core",
+        "readme:strong"
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "issue": null
+    },
+    {
+      "id": 221375594,
+      "full_name": "sandyzikun/voca-fly",
+      "desc": "",
+      "stars": 0,
+      "language": "Python",
+      "pushed_at": "2022-01-30T09:12:19Z",
+      "archived": false,
+      "fork": false,
+      "score": 31,
+      "signals": [
+        "core",
+        "readme:strong"
+      ],
+      "category_suggestion": "data-tools",
+      "sources": [
+        "catalog"
+      ],
+      "evidence": [
+        "github-search",
+        "core",
+        "readme:strong"
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "issue": null
+    },
+    {
+      "id": 1497132076,
+      "full_name": "shengxuanfelix/xingluo-gu-wuyu",
+      "desc": "星洛谷物语（星洛谷狂想曲 · 山谷物语）— Electron + 纯静态网页的治愈系农场养成游戏，FX8.0 源码",
+      "stars": 1,
+      "language": "HTML",
+      "pushed_at": "2026-12-15T02:32:21Z",
+      "archived": false,
+      "fork": false,
+      "score": 31,
+      "signals": [
+        "core",
+        "readme:strong"
+      ],
+      "category_suggestion": "data-tools",
+      "sources": [
+        "catalog"
+      ],
+      "evidence": [
+        "github-search",
+        "core",
+        "readme:strong"
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "issue": null
+    }
+  ]
 }

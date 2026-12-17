@@ -1,1 +1,7 @@
 {"at":"2026-12-17T10:57:14Z","action":"radar-scan","scanned":0,"queued":0,"excluded":0,"skipped":0,"watermark":"2026-12-17"}
+{"at":"2026-12-17T12:49:33Z","action":"exclude","repo":"cvocaloid-community/awesome-cvocaloid","id":1499973160,"reason":"aggregator: README indexes many unrelated repositories","actor":"automation"}
+{"at":"2026-12-17T12:49:35Z","action":"exclude","repo":"patarapolw/HanziLevel","id":120745848,"reason":"archived","actor":"automation"}
+{"at":"2026-12-17T12:49:35Z","action":"exclude","repo":"hokkien-writing/teochew-homophone-list","id":806551932,"reason":"archived","actor":"automation"}
+{"at":"2026-12-17T12:49:43Z","action":"exclude","repo":"toweave/awesome","id":365981478,"reason":"aggregator: README indexes many unrelated repositories","actor":"automation"}
+{"at":"2026-12-17T12:49:47Z","action":"exclude","repo":"ShoheiAsogawa/list","id":1210415749,"reason":"aggregator: README indexes many unrelated repositories","actor":"automation"}
+{"at":"2026-12-17T12:49:49Z","action":"catalog-scan","scanned":61,"queued":12,"excluded":5,"updated":0,"water":"2026-12-17"}
