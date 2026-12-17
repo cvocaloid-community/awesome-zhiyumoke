@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "character": {
+    "id": "zhiyumoke",
+    "zh": "徵羽摩柯",
+    "en": "Zhiyu Moke",
+    "repo": "awesome-zhiyumoke",
+    "group": "Vsinger",
+    "color": "#1E90FF",
+    "aliases": [
+      "徵羽摩柯",
+      "征羽摩柯",
+      "Zhiyu Moke",
+      "zhiyumoke",
+      "摩柯"
+    ],
+    "queries": [
+      "徵羽摩柯",
+      "zhiyumoke"
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+name: archive
+
+# The catalog's real risk is not code loss: Software Heritage keeps Git history forever,
+# independently of GitHub. It is losing the record -- which repos were listed, at which
+# commit, and what they claimed to be. bai111111/dsh-pet-luotianyi vanished along with its
+# owner account, and without a stored SHA there is nothing to look up in an archive.
+#
+# So this runs daily and does two things:
+#   1. Writes a small JSON snapshot of every listed entry (a few KB per run).
+#   2. Asks Software Heritage to archive any repo it has not archived yet.
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "本次最多重新读取多少条（留空为全部未记录的）"
+        required: false
+        default: ""
+        type: string
+      all:
+        description: "all=true 时重新读取全部条目，而不是只补未记录的"
+        required: false
+        default: false
+        type: boolean
+      save:
+        description: "save=false 时不向 Software Heritage 提交归档请求"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-write
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    name: snapshot catalog and request archival
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-actions[bot]'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Snapshot
+        id: snap
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LIMIT: ${{ github.event.inputs.limit || '' }}
+          ALL: ${{ github.event.inputs.all || 'false' }}
+          SAVE: ${{ github.event.inputs.save || 'true' }}
+        run: |
+          set +e
+          args=()
+          if [ -n "${LIMIT}" ]; then args+=("--limit" "${LIMIT}"); fi
+          if [ "${ALL}" = "true" ]; then args+=("--all"); fi
+          if [ "${SAVE}" = "false" ]; then args+=("--save" "false"); fi
+          node scripts/archive-snapshot.mjs "${args[@]}"
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Commit snapshot
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A -- data/archive
+          if git diff --cached --quiet; then
+            echo "快照无变化，跳过提交"
+            exit 0
+          fi
+          for attempt in 1 2 3 4 5; do
+            git commit -q -m "chore(archive): snapshot $(date -u +%F) [skip ci]" || true
+            if git push; then exit 0; fi
+            echo "push rejected, rebasing (attempt ${attempt})"
+            git fetch origin main
+            git reset --hard origin/main
+            git add -A -- data/archive
+            if git diff --cached --quiet; then exit 0; fi
+            sleep $((attempt * 5))
+          done
+          echo 'push failed after retries'
+          exit 1
