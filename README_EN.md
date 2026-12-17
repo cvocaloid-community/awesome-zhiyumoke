@@ -1,72 +1,105 @@
-# 徵羽摩柯 开源生态索引 · Awesome Zhiyu Moke
+# Awesome Zhiyu Moke (徵羽摩柯) · Open Source Index
+
+[中文](README.md) | **English**
 
 <div align="center">
 
-**搜集与徵羽摩柯（Zhiyu Moke）相关的中V开源仓库、工具、资源与二创项目**
+**A curated index of open-source projects related to Zhiyu Moke (徵羽摩柯) — a Chinese VOCALOID character**
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](docs/CONTRIBUTING.md)
 
-[返回中V主索引](https://github.com/cvocaloid-community/awesome-cvocaloid) · [在线搜索站](https://cvocaloid-community.github.io/awesome-cvocaloid/)
+[Back to the 中V index](https://github.com/cvocaloid-community/awesome-cvocaloid) · [Search site](https://cvocaloid-community.github.io/awesome-cvocaloid/)
 
 </div>
 
 <!-- BEGIN:STATS -->
+**0 repositories · 9 categories · built 2026-12-17 · newest repository activity -**
+
+| Category | Repos |
+| --- | --- |
+
+**Primary languages**：
 <!-- END:STATS -->
 
-## 关于徵羽摩柯
+## About Zhiyu Moke
 
-徵羽摩柯 是中V（中文虚拟歌手）体系中的角色之一。本仓库把围绕徵羽摩柯的开源项目整理成可检索、可维护的索引。
+Zhiyu Moke is one of the characters in the Chinese VOCALOID (中V) scene. This repo indexes the open-source projects built around Zhiyu Moke.
 
-**本仓库为非官方社区索引，与各企划官方无隶属关系。**
+**This is an unofficial community index, not affiliated with or endorsed by any official project.**
 
-## 收录标准
+## Inclusion criteria
 
-一个仓库要被收录，**必须同时满足**：
+A repository is listed only when **all three** hold:
 
-1. **主题明确相关**：仓库名、描述、README 或 topics 中明确出现徵羽摩柯或相关术语；
-2. **有实际内容**：仓库非空，且代码或数据本身与徵羽摩柯相关；
-3. **可访问**：仓库未归档。
+1. **Clearly on topic**: the name, description, README or topics name Zhiyu Moke or a term specific to her;
+2. **Substantial**: the repository is not empty and its code or data is actually about Zhiyu Moke;
+3. **Accessible**: the repository is not archived.
 
-完整判定表见 [docs/CRITERIA.md](docs/CRITERIA.md)。
+The full rubric is in [docs/CRITERIA.en.md](docs/CRITERIA.en.md).
 
-## 索引
+## Index
 
 <!-- BEGIN:ENTRIES -->
+## Featured
+
+_No featured entries yet._
+
+## Recommended
+
+_Automatically the top 5 by stars, excluding featured entries and those with 0 stars._
+
+_Nothing recommended yet._
+
+## Ranked
+
+_No further entries._
+
+## Low relevance
+
+_None._
+
+## Excluded
+
+→ 0 repositories excluded — see [docs/EXCLUDED.md](docs/EXCLUDED.md)
+
+## By tag
+
+_None._
 <!-- END:ENTRIES -->
 
-## 名单制度
+## List policy
 
-| 状态 | 含义 | 存放位置 |
+| State | Meaning | Where |
 | --- | --- | --- |
-| `listed` | 已收录 | `data/entries/listed.json` |
-| `excluded` | 技术性排除 | `data/entries/excluded.json` |
-| `rejected` | 人工否决（附理由） | `data/entries/rejected.json` |
-| `low` | 相关性较低 | `data/entries/low.json` |
-| `candidate` | 候选，等待裁决 | `data/candidates/queue.json` |
+| `listed` | included | `data/entries/listed.json` |
+| `excluded` | technically excluded | `data/entries/excluded.json` |
+| `rejected` | rejected by a maintainer (with reason) | `data/entries/rejected.json` |
+| `low` | low relevance | `data/entries/low.json` |
+| `candidate` | awaiting a decision | `data/candidates/queue.json` |
 
-裁决在 Issue 里完成：`/approve <tag-id>`、`/reject <理由>`、`/exclude <理由>`。
+Decisions happen in an issue: `/approve <tag-id>`, `/reject <reason>`, `/exclude <reason>`.
 
-## 自动化工作流
+## Automation
 
-| 工作流 | 触发 | 做什么 |
+| Workflow | Trigger | What it does |
 | --- | --- | --- |
-| `catalog-sync` | 每 6 小时 | 检索 → 评分 → 入队 → 渲染 → 校验 → 提交 |
-| `radar` | 每小时 | 检索近期提交与 Issue/PR → 开候选 Issue |
-| `triage` | Issue 评论 | 解析裁决命令并回写名单 |
-| `metadata-refresh` | 每月 | 全量复查 star / 语言 / 归档 / 改名 |
-| `archive` | 每日 | Software Heritage 存档 + README 快照 |
-| `ci` | push / PR | 单测与数据校验 |
+| `catalog-sync` | every 6h | search → score → queue → render → validate → commit |
+| `radar` | hourly | recent commits and issues → candidate issues |
+| `triage` | issue comment | apply a decision command |
+| `metadata-refresh` | monthly | refresh stars, language, archive state, renames |
+| `archive` | daily | Software Heritage archival and README snapshots |
+| `ci` | push / PR | tests and data checks |
 
-## 参与贡献
+## Contributing
 
-- 推荐项目：用 Issue 表单提交，附相关证据。
-- 条目有误：提交修正 Issue。
-- 直接改数据：见 [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md)。
+- Suggest a project: open an issue with evidence.
+- Report a wrong entry: open a correction issue.
+- Edit data directly: see [docs/CONTRIBUTING.en.md](docs/CONTRIBUTING.en.md).
 
-## 免责声明
+## Disclaimer
 
-徵羽摩柯 的名称、形象及相关素材的权利归对应权利方所有。本仓库是**非官方社区索引**，不隶属、不代表官方，不转载任何素材，只索引指向第三方仓库的链接。
+All character names, designs and assets belong to their respective rights holders. This is an **unofficial community index**; it does not host any assets and only links to third-party repositories.
 
-本仓库自身的代码与数据文件以 [MIT](LICENSE) 许可发布。
+This repository's own code and data are released under [MIT](LICENSE).
