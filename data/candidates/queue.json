@@ -104,7 +104,7 @@
       "desc": "洛天依开源生态索引 · A curated index of open-source repositories related to Luo Tianyi (洛天依)",
       "stars": 3,
       "language": "JavaScript",
-      "pushed_at": "2026-12-20T20:52:35Z",
+      "pushed_at": "2026-12-20T22:27:44Z",
       "archived": false,
       "fork": false,
       "score": 65,
@@ -129,7 +129,7 @@
         "topics:weak"
       ],
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-20",
+      "last_seen": "2026-12-21",
       "issue": {
         "number": 4,
         "url": "https://github.com/cvocaloid-community/awesome-zhiyumoke/issues/4",
