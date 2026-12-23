@@ -5,6 +5,21 @@ import { parseArgs, nowIso, rewindDay } from './lib/util.mjs';
 import { enqueue, mergeEvidence, autoExclude } from './lib/pipeline.mjs';
 import path from 'node:path';
 
+function isSiblingIndex(fullName) {
+  const org = String(process.env.GITHUB_REPOSITORY || 'cvocaloid-community/awesome-luotianyi').split('/')[0].toLowerCase();
+  return String(fullName || '').toLowerCase().startsWith(org + '/awesome-');
+}
+
+// Names any volume has already listed, rejected or excluded. Stops a repository that
+// belongs to a sibling volume (or was rejected there) from being queued again here.
+async function loadKnownElsewhere() {
+  try {
+    const res = await fetch('https://raw.githubusercontent.com/cvocaloid-community/awesome-cvocaloid/main/data/known.json');
+    if (!res.ok) return new Set();
+    const json = await res.json();
+    return new Set([...(json.listed || []), ...(json.rejected || []), ...(json.excluded || [])].map((x) => String(x).toLowerCase()));
+  } catch { return new Set(); }
+}
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const root = path.resolve(args.root || process.cwd());
@@ -14,7 +29,7 @@ async function main() {
   const verbose = !!args.verbose;
   const client = createClient({
     token: args.token || process.env.GITHUB_TOKEN,
-    repo: args.repo || 'luotianyi-community/awesome-luotianyi',
+    repo: args.repo || process.env.GITHUB_REPOSITORY || 'cvocaloid-community/awesome-luotianyi',
     verbose
   });
 
@@ -22,6 +37,7 @@ async function main() {
   const watermark = registry.state.watermark[watermarkKey] || '1970-01-01';
   const since = args.since || watermark;
   const pages = Number(args.pages || 1);
+  const knownElsewhere = await loadKnownElsewhere();
   const seenMap = new Map();
   const queries = (args.query ? [args.query] : rules.search_queries).slice();
 
@@ -58,7 +74,9 @@ async function main() {
   for (const item of seenMap.values()) {
     processed += 1;
     // never propose the index itself, or a fork of it
-    if (String(item.full_name).toLowerCase() === String(args.repo || 'luotianyi-community/awesome-luotianyi').toLowerCase()) continue;
+    if (String(item.full_name).toLowerCase() === String(args.repo || process.env.GITHUB_REPOSITORY || 'cvocaloid-community/awesome-luotianyi').toLowerCase()) continue;
+    if (isSiblingIndex(item.full_name)) continue;
+    if (knownElsewhere.has(String(item.full_name).toLowerCase())) continue;
     const known = lookup(registry, item);
     if (known) {
       if (known.status === 'listed') {
