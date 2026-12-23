@@ -1,4 +1,13 @@
 {
   "version": 1,
-  "entries": []
+  "entries": [
+    {
+      "id": 1497132076,
+      "full_name": "shengxuanfelix/xingluo-gu-wuyu",
+      "reason": "通用农场养成游戏，中V 角色仅为其中一部分内容",
+      "by": "manual",
+      "at": "2026-12-23",
+      "issue": null
+    }
+  ]
 }
