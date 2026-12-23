@@ -59,6 +59,19 @@ async function collectSignals(client, registry, rules, args, verbose) {
   return found;
 }
 
+function isSiblingIndex(fullName) {
+  const org = String(process.env.GITHUB_REPOSITORY || 'cvocaloid-community/awesome-luotianyi').split('/')[0].toLowerCase();
+  return String(fullName || '').toLowerCase().startsWith(org + '/awesome-');
+}
+
+async function loadKnownElsewhere() {
+  try {
+    const res = await fetch('https://raw.githubusercontent.com/cvocaloid-community/awesome-cvocaloid/main/data/known.json');
+    if (!res.ok) return new Set();
+    const json = await res.json();
+    return new Set([...(json.listed || []), ...(json.rejected || []), ...(json.excluded || [])].map((x) => String(x).toLowerCase()));
+  } catch { return new Set(); }
+}
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const root = path.resolve(args.root || process.cwd());
@@ -68,10 +81,11 @@ async function main() {
   const verbose = !!args.verbose;
   const client = createClient({
     token: args.token || process.env.GITHUB_TOKEN,
-    repo: args.repo || 'luotianyi-community/awesome-luotianyi',
+    repo: args.repo || process.env.GITHUB_REPOSITORY || 'cvocaloid-community/awesome-luotianyi',
     verbose
   });
 
+  const knownElsewhere = await loadKnownElsewhere();
   const signals = await collectSignals(client, registry, rules, args, verbose);
   let scanned = 0;
   let queued = 0;
@@ -82,7 +96,9 @@ async function main() {
   for (const item of signals.values()) {
     scanned += 1;
     // never propose the index itself
-    if (item.repo.toLowerCase() === String(args.repo || 'luotianyi-community/awesome-luotianyi').toLowerCase()) continue;
+    if (item.repo.toLowerCase() === String(args.repo || process.env.GITHUB_REPOSITORY || 'cvocaloid-community/awesome-luotianyi').toLowerCase()) continue;
+    if (isSiblingIndex(item.repo)) continue;
+    if (knownElsewhere.has(String(item.repo).toLowerCase())) { skipped += 1; continue; }
     const known = lookup(registry, { full_name: item.repo });
     if (known) {
       skipped += 1;
