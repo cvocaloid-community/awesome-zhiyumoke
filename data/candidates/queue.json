@@ -28,7 +28,11 @@
       ],
       "first_seen": "2026-12-23",
       "last_seen": "2026-12-23",
-      "issue": null
+      "issue": {
+        "number": 9,
+        "url": "https://github.com/cvocaloid-community/awesome-zhiyumoke/issues/9",
+        "created_at": "2026-12-23"
+      }
     },
     {
       "id": 1500254941,
@@ -57,7 +61,11 @@
       ],
       "first_seen": "2026-12-23",
       "last_seen": "2026-12-23",
-      "issue": null
+      "issue": {
+        "number": 10,
+        "url": "https://github.com/cvocaloid-community/awesome-zhiyumoke/issues/10",
+        "created_at": "2026-12-23"
+      }
     },
     {
       "id": 873635685,
