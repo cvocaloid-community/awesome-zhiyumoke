@@ -65,12 +65,21 @@ function isSiblingIndex(fullName) {
 }
 
 async function loadKnownElsewhere() {
-  try {
-    const res = await fetch('https://raw.githubusercontent.com/cvocaloid-community/awesome-cvocaloid/main/data/known.json');
-    if (!res.ok) return new Set();
-    const json = await res.json();
-    return new Set([...(json.listed || []), ...(json.rejected || []), ...(json.excluded || [])].map((x) => String(x).toLowerCase()));
-  } catch { return new Set(); }
+  let lastError = null;
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    try {
+      const res = await fetch('https://raw.githubusercontent.com/cvocaloid-community/awesome-cvocaloid/main/data/known.json', { signal: AbortSignal.timeout(15000) });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const json = await res.json();
+      return new Set([...(json.listed || []), ...(json.rejected || []), ...(json.excluded || [])].map((x) => String(x).toLowerCase()));
+    } catch (err) {
+      lastError = err;
+      await new Promise((resolve) => setTimeout(resolve, attempt * 1500));
+    }
+  }
+  // Fail loudly: an empty set on a transient fetch error re-queues repos another volume
+  // already decided (that is how PCB-Art and vka-gacha came back on 2026-12-28).
+  throw new Error('known.json unavailable after 3 attempts: ' + (lastError && lastError.message));
 }
 async function main() {
   const args = parseArgs(process.argv.slice(2));
