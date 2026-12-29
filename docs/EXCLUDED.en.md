@@ -4,7 +4,7 @@
 
 ← [Back to index](../README_EN.md)
 
-6 technically excluded, 1 rejected. Once settled, automation never re-proposes them.
+7 technically excluded, 1 rejected. Once settled, automation never re-proposes them.
 
 ## Excluded
 
@@ -14,6 +14,7 @@
 - patarapolw/HanziLevel — archived
 - ShoheiAsogawa/list — aggregator: README indexes many unrelated repositories
 - toweave/awesome — aggregator: README indexes many unrelated repositories
+- wilsonwilliam411/yxm — empty
 
 ## Rejected
 

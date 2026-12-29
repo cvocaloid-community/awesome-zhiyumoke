@@ -4,7 +4,7 @@
 
 ← [返回索引](../README.md)
 
-技术性排除 6 个，人工否决 1 个。**一旦落定，自动化不再提出。**
+技术性排除 7 个，人工否决 1 个。**一旦落定，自动化不再提出。**
 
 ## 技术性排除
 
@@ -14,6 +14,7 @@
 - patarapolw/HanziLevel — archived
 - ShoheiAsogawa/list — aggregator: README indexes many unrelated repositories
 - toweave/awesome — aggregator: README indexes many unrelated repositories
+- wilsonwilliam411/yxm — empty
 
 ## 人工否决
 
